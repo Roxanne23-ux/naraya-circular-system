@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c2b">
+  <meta name="description" content="Naraya Circular System — Connecting Agriculture, Food Supply & Sustainable Waste Management.">
+  <title>Naraya Circular System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <main id="login-screen" class="login-screen">
+    <section class="login-visual">
+      <div class="visual-topline"><span class="brand-mark">N</span><span>NARAYA <b>CIRCULAR</b></span></div>
+      <div class="visual-copy">
+        <span class="eyebrow light"><span class="eyebrow-dot"></span> CIRCULAR ECOSYSTEM PLATFORM</span>
+        <h1>Growing a better<br><em>cycle</em> together.</h1>
+        <p>Menghubungkan pertanian, rantai pasok pangan, dan pengelolaan limbah dalam satu ekosistem yang berkelanjutan.</p>
+      </div>
+      <div class="cycle-art" aria-hidden="true">
+        <div class="cycle-orbit orbit-one"></div><div class="cycle-orbit orbit-two"></div>
+        <div class="cycle-node node-top"><i data-lucide="sprout"></i><span>FARM</span></div>
+        <div class="cycle-node node-right"><i data-lucide="store"></i><span>SUPPLY</span></div>
+        <div class="cycle-node node-bottom"><i data-lucide="recycle"></i><span>COMPOST</span></div>
+        <div class="cycle-core"><span class="core-leaf">✳</span><b>RE:GENERATE</b><small>THE CIRCULAR WAY</small></div>
+        <span class="orbit-star star-a">✳</span><span class="orbit-star star-b">✦</span><span class="orbit-star star-c">·</span>
+      </div>
+      <div class="visual-footer"><span>AGRICULTURE</span><span>•</span><span>FOOD SUPPLY</span><span>•</span><span>SUSTAINABILITY</span></div>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-panel-inner">
+        <div class="mobile-brand"><span class="brand-mark">N</span><span>NARAYA <b>CIRCULAR</b></span></div>
+        <div class="login-intro">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> WELCOME BACK</span>
+          <h2>Masuk ke workspace</h2>
+          <p>Gunakan akun organisasi Anda untuk melanjutkan.</p>
+        </div>
+        <form id="login-form" class="login-form">
+          <label for="login-email">Email address</label>
+          <div class="input-wrap"><i data-lucide="mail"></i><input id="login-email" type="email" autocomplete="username" placeholder="nama@organisasi.com" required></div>
+          <label for="login-password">Password</label>
+          <div class="input-wrap"><i data-lucide="lock-keyhole"></i><input id="login-password" type="password" autocomplete="current-password" placeholder="Masukkan password" required><button type="button" class="password-toggle" id="toggle-password" aria-label="Tampilkan password"><i data-lucide="eye"></i></button></div>
+          <div class="login-options"><span class="secure-note"><i data-lucide="shield-check"></i> Secure sign in</span><span class="api-status" id="login-api-status"><span class="status-dot"></span> Checking API…</span></div>
+          <button class="btn btn-primary btn-login" id="login-submit" type="submit"><span>Masuk ke dashboard</span><i data-lucide="arrow-up-right"></i></button>
+        </form>
+        <div class="demo-access">
+          <button type="button" class="demo-toggle" id="demo-toggle"><span><i data-lucide="users"></i> Akses akun demo</span><i data-lucide="chevron-down" class="demo-chevron"></i></button>
+          <div class="demo-list" id="demo-list" hidden>
+            <button type="button" data-email="admin@naraya.test"><span class="demo-role admin-role">SA</span><span><b>Super Admin</b><small>admin@naraya.test</small></span><i data-lucide="arrow-up-right"></i></button>
+            <button type="button" data-email="farm@naraya.test"><span class="demo-role farm-role">NF</span><span><b>Naraya Farm</b><small>farm@naraya.test</small></span><i data-lucide="arrow-up-right"></i></button>
+            <button type="button" data-email="kekancan@naraya.test"><span class="demo-role supply-role">KG</span><span><b>Kekancan Group</b><small>kekancan@naraya.test</small></span><i data-lucide="arrow-up-right"></i></button>
+            <button type="button" data-email="compost@naraya.test"><span class="demo-role compost-role">RK</span><span><b>Rumah Kompos</b><small>compost@naraya.test</small></span><i data-lucide="arrow-up-right"></i></button>
+            <p>Password semua akun demo: <b>password</b></p>
+          </div>
+        </div>
+        <p class="login-legal">Dengan masuk, Anda menyetujui kebijakan penggunaan sistem Naraya Circular.</p>
+      </div>
+      <div class="login-bottom"><span>© 2026 Naraya Circular System</span><span>Version 1.0 · Local Development</span></div>
+    </section>
+  </main>
+
+  <div id="app-shell" class="app-shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><span class="brand-mark">N</span><span><b>NARAYA</b><small>CIRCULAR SYSTEM</small></span><button class="sidebar-close" id="sidebar-close" aria-label="Tutup menu"><i data-lucide="x"></i></button></div>
+      <div class="workspace-label">WORKSPACE</div>
+      <div class="org-switcher"><span class="org-avatar" id="org-avatar">SA</span><span class="org-switcher-text"><b id="org-name">Super Admin</b><small id="org-subtitle">System workspace</small></span><i data-lucide="chevrons-up-down"></i></div>
+      <nav id="main-nav" class="main-nav" aria-label="Navigasi utama"></nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-help"><div class="help-icon"><i data-lucide="life-buoy"></i></div><b>Butuh bantuan?</b><span>Lihat panduan penggunaan sistem.</span><a href="../../README-PANDUAN.md" target="_blank" rel="noopener">Buka panduan <i data-lucide="arrow-up-right"></i></a></div>
+        <button class="sidebar-user" id="user-menu-btn"><span class="user-avatar" id="user-avatar">U</span><span class="sidebar-user-text"><b id="user-name">User</b><small id="user-role">Organization user</small></span><i data-lucide="more-horizontal"></i></button>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <section class="main-area">
+      <header class="topbar">
+        <div class="topbar-left"><button class="icon-button mobile-menu" id="mobile-menu" aria-label="Buka menu"><i data-lucide="menu"></i></button><div class="breadcrumb"><span>Workspace</span><i data-lucide="chevron-right"></i><b id="breadcrumb-current">Overview</b></div></div>
+        <div class="topbar-right"><div class="connection-pill" id="connection-pill"><span class="status-dot"></span><span>API connected</span></div><button class="icon-button" id="refresh-btn" title="Refresh data"><i data-lucide="refresh-cw"></i></button><button class="topbar-date" id="topbar-date"></button><span class="topbar-divider"></span><button class="top-avatar" id="top-avatar" title="Profile">U</button></div>
+      </header>
+      <main class="content-area" id="page-content"><div class="loading-page"><span class="loader"></span><p>Memuat workspace…</p></div></main>
+      <footer class="app-footer"><span>© 2026 Naraya Circular System</span><span>Connecting agriculture, food supply & sustainable waste management</span></footer>
+    </section>
+  </div>
+
+  <div id="modal-root"></div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+NARAYA CIRCULAR SYSTEM - QUICK START
+
+1. Extract ZIP.
+2. Start MySQL in XAMPP.
+3. Import backend/database/schema.sql in phpMyAdmin.
+4. Import backend/database/seed.sql in phpMyAdmin.
+5. Double-click backend/start-backend.bat and keep the terminal open.
+6. Check http://127.0.0.1:8000/api/health
+7. In VS Code, open frontend/index.html with Live Server.
+8. Login with any demo account. Password: password
+
+NOTE: Live Server runs only the frontend. MySQL and the PHP API must also be running.
+Read README-PANDUAN.md for the complete guide and limitations.

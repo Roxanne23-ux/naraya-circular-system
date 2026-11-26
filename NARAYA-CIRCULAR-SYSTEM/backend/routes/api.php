@@ -1,0 +1,20 @@
+<?php
+require_once __DIR__ . '/../app/Controllers/AuthController.php';
+require_once __DIR__ . '/../app/Controllers/ApiController.php';
+$method=$_SERVER['REQUEST_METHOD'];$path=parse_url($_SERVER['REQUEST_URI'],PHP_URL_PATH);$path=rtrim($path,'/') ?: '/';
+if($path==='/api/health'&&$method==='GET')Response::json(['status'=>'ok','project'=>'Naraya Circular System','version'=>'1.0.0']);
+if($path==='/api/login'&&$method==='POST')AuthController::login();
+if($path==='/api/me'&&$method==='GET')AuthController::me();
+if($path==='/api/logout'&&$method==='POST')AuthController::logout();
+if(preg_match('#^/api/dashboard/([a-z-]+)$#',$path,$m)&&$method==='GET')ApiController::dashboard($m[1]);
+if($path==='/api/products')ApiController::products($method);
+if(preg_match('#^/api/products/(\d+)$#',$path,$m))ApiController::products($method,(int)$m[1]);
+if($path==='/api/orders')ApiController::orders($method);
+if(preg_match('#^/api/orders/(\d+)/status$#',$path,$m))ApiController::orders('PUT',(int)$m[1]);
+if(preg_match('#^/api/orders/(\d+)$#',$path,$m))ApiController::orders($method,(int)$m[1]);
+if($path==='/api/waste')ApiController::waste($method);
+if(preg_match('#^/api/waste/(\d+)/status$#',$path,$m))ApiController::waste('PUT',(int)$m[1]);
+if($path==='/api/compost/batches')ApiController::compost($method);
+if(preg_match('#^/api/compost/batches/(\d+)$#',$path,$m))ApiController::compost($method,(int)$m[1]);
+if($path==='/api/compost/distributions')ApiController::distributions($method);
+Response::json(['error'=>'Not found','path'=>$path],404);
